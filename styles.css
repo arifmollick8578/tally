@@ -1,0 +1,570 @@
+/* Tally Privacy Policy — Modern Accessible Stylesheet
+ * Zero external fonts or trackers. Supports automatic light & dark themes.
+ */
+
+:root {
+  /* Light palette (high-contrast editorial counterpart) */
+  --bg-light: #f6f7fa;
+  --surface-light: #ffffff;
+  --surface-subtle-light: #eef1f6;
+  --border-light: #d8dde7;
+  --text-light: #14161a;
+  --text-muted-light: #434956;
+  --accent-light: #1557b0;
+  --accent-soft-light: #e7f0fd;
+  --credit-light: #146c38;
+  --credit-soft-light: #e5f6ec;
+  --debit-light: #b3261e;
+  --debit-soft-light: #fdeceb;
+  --focus-light: #0b57d0;
+  --scroll-track-light: #eef1f6;
+  --scroll-thumb-light: #7c8496;
+
+  /* Dark palette (exact Tally app Material 3 charcoal tokens) */
+  --bg-dark: #121317;
+  --surface-dark: #1e2023;
+  --surface-subtle-dark: #1a1c1f;
+  --border-dark: #333538;
+  --text-dark: #e2e2e6;
+  --text-muted-dark: #c2c6d0;
+  --accent-dark: #a1c9fe;
+  --accent-soft-dark: #244975;
+  --credit-dark: #4ade80;
+  --credit-soft-dark: #113822;
+  --debit-dark: #ff7b72;
+  --debit-soft-dark: #4a181a;
+  --focus-dark: #a1c9fe;
+  --scroll-track-dark: #1a1c1f;
+  --scroll-thumb-dark: #696e78;
+
+  /* Base tokens (light default for browsers without light-dark()) */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-subtle: var(--surface-subtle-light);
+  --border: var(--border-light);
+  --text: var(--text-light);
+  --text-muted: var(--text-muted-light);
+  --accent: var(--accent-light);
+  --accent-soft: var(--accent-soft-light);
+  --credit: var(--credit-light);
+  --credit-soft: var(--credit-soft-light);
+  --debit: var(--debit-light);
+  --debit-soft: var(--debit-soft-light);
+  --focus: var(--focus-light);
+  --scroll-track: var(--scroll-track-light);
+  --scroll-thumb: var(--scroll-thumb-light);
+
+  /* Fallback for browsers without light-dark() */
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --border: var(--border-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --accent: var(--accent-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --credit: var(--credit-dark);
+    --credit-soft: var(--credit-soft-dark);
+    --debit: var(--debit-dark);
+    --debit-soft: var(--debit-soft-dark);
+    --focus: var(--focus-dark);
+    --scroll-track: var(--scroll-track-dark);
+    --scroll-thumb: var(--scroll-thumb-dark);
+  }
+
+  /* Modern adaptive color tokens */
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --credit: light-dark(var(--credit-light), var(--credit-dark));
+    --credit-soft: light-dark(var(--credit-soft-light), var(--credit-soft-dark));
+    --debit: light-dark(var(--debit-light), var(--debit-dark));
+    --debit-soft: light-dark(var(--debit-soft-light), var(--debit-soft-dark));
+    --focus: light-dark(var(--focus-light), var(--focus-dark));
+    --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
+    --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+  }
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --max-width: 52rem;
+
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 999px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: start;
+  color: var(--text);
+  background-color: var(--bg);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visually hidden utility that becomes visible on keyboard focus (skip link) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--focus);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:where(a:any-link, button, [tabindex="-1"]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.12em 0.38em;
+  border-radius: 0.35rem;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  flex: 0 0 auto;
+  display: block;
+  border-radius: 0.625rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.brand-tagline {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--credit);
+  background-color: var(--credit-soft);
+  border: 1px solid color-mix(in srgb, var(--credit) 30%, transparent);
+}
+
+.status-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--credit);
+  flex: 0 0 auto;
+}
+
+/* Main article */
+.main-layout {
+  padding-block: 2rem 3.5rem;
+}
+
+.policy-article {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+}
+
+.policy-hero {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.lead strong {
+  color: var(--text);
+}
+
+/* Metadata grid */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.meta-item {
+  min-width: 0;
+}
+
+.meta-item dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.meta-item dd {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+/* Table of contents */
+.toc {
+  margin-block: 1.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.toc-title {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.toc ol {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.35rem 1.5rem;
+}
+
+.toc a {
+  display: inline-block;
+  padding-block: 0.15rem;
+  min-block-size: 1.5rem;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
+/* Sections */
+.policy-section {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 1.25rem;
+}
+
+.policy-section:first-of-type {
+  border-top: 0;
+  padding-top: 0.5rem;
+}
+
+.policy-section ul {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.35rem;
+  max-width: 68ch;
+}
+
+.policy-section li {
+  margin-bottom: 0.55rem;
+}
+
+.policy-section li:last-child {
+  margin-bottom: 0;
+}
+
+/* Summary cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.summary-card {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.summary-card p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.summary-card strong {
+  color: var(--text);
+}
+
+/* Permissions table */
+.table-wrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  text-align: start;
+}
+
+caption {
+  padding: 0.75rem 1rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: start;
+  color: var(--text-muted);
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+thead th {
+  background-color: var(--surface-subtle);
+  color: var(--text);
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Callout & contact */
+.callout {
+  margin-top: 1rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-md);
+  background-color: var(--debit-soft);
+  border-inline-start: 4px solid var(--debit);
+  color: var(--text);
+}
+
+.contact-card {
+  font-style: normal;
+  margin-top: 0.75rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  max-width: 34rem;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1.5rem 2rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* Larger tap targets on touch screens */
+@media (pointer: coarse) {
+  .toc a,
+  .site-footer a,
+  .contact-card a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+}
+
+/* Print-friendly layout */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .site-header,
+  .policy-article,
+  .meta-grid,
+  .toc,
+  .summary-card,
+  .contact-card,
+  .table-wrap {
+    border-color: #cccccc;
+    background: #ffffff;
+  }
+
+  .skip-link,
+  .site-footer a {
+    display: none;
+  }
+}
